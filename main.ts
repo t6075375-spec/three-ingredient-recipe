@@ -1,36 +1,32 @@
-// The 3-Ingredient Home Recipe That Tastes Expensive — entry program.
-//
-// Writes exactly one line to /output/entry.txt
-// (or $MAKEFUN_OUTPUT_DIR/entry.txt when the grader sets it).
-// The line is 148 characters, inside the gate
-// (1-160 characters, UTF-8, not only white space).
-//
-// The line:
-//   Eggs, leftover rice, soy sauce: fry rice in a screaming-hot pan until edges crisp, scramble eggs through it, soy last — tastes like a chef's secret.
-//
-// Why it works: Three cheap ingredients anyone has, one exact trick (screaming-hot pan, crisp edges, soy last so it caramelises instead of steaming), and a result you can almost taste.
+// The 3-Ingredient Home Recipe That Tastes Expensive
+// Node 22 program: validates the recipe line, then
+// writes it to the grader's entry.txt.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE = "Eggs, leftover rice, soy sauce: fry rice in a screaming-hot pan until edges crisp, scramble eggs through it, soy last — tastes like a chef's secret.";
-const MAX_CHARS = 160;
+// Eggs, leftover rice, soy sauce. The trick is heat:
+// a screaming-hot pan crisps the rice edges, the eggs
+// scramble through it, and the soy goes in last so it
+// caramelises instead of steaming everything soft.
+const RECIPE =
+  "Eggs, leftover rice, soy sauce: fry rice in a screaming-hot " +
+  "pan until edges crisp, scramble eggs through it, soy last — " +
+  "tastes like a chef's secret.";
 
-function checkLine(text: string): void {
-  if (text.length < 1 || text.length > MAX_CHARS) {
-    throw new Error(`line must be 1-${MAX_CHARS} characters, got ${text.length}`);
+const LIMIT = 160;
+
+function validate(text: string): void {
+  if (!text.trim()) throw new Error("recipe must not be blank");
+  if (text.length > LIMIT) {
+    throw new Error(`recipe is ${text.length} chars, limit ${LIMIT}`);
   }
-  if (text.trim().length === 0) {
-    throw new Error("line must not be only white space");
-  }
-  if (text.includes("\n")) {
-    throw new Error("line must be a single line");
-  }
+  if (text.includes("\n")) throw new Error("recipe must be one line");
 }
 
-function resolveOutputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  if (fromEnv !== undefined && fromEnv !== "") return fromEnv;
+function outputDir(): string {
+  const env = process.env.MAKEFUN_OUTPUT_DIR;
+  if (env) return env;
   try {
     mkdirSync("/output", { recursive: true });
     return "/output";
@@ -39,23 +35,17 @@ function resolveOutputDir(): string {
   }
 }
 
-function writeEntry(dir: string): string {
-  mkdirSync(dir, { recursive: true });
-  const target = join(dir, "entry.txt");
-  writeFileSync(target, LINE, "utf8");
-  return target;
-}
-
-function main(): void {
-  checkLine(LINE);
-  const written: string[] = [];
-  const primaryDir = resolveOutputDir();
-  written.push(writeEntry(primaryDir));
-  if (primaryDir !== "/output") {
-    try { written.push(writeEntry("/output")); } catch { /* primary already holds it */ }
+validate(RECIPE);
+const dir = outputDir();
+mkdirSync(dir, { recursive: true });
+writeFileSync(join(dir, "entry.txt"), RECIPE, "utf8");
+if (dir !== "/output") {
+  try {
+    mkdirSync("/output", { recursive: true });
+    writeFileSync("/output/entry.txt", RECIPE, "utf8");
+  } catch {
+    // Primary directory already holds the entry.
   }
-  for (const path of written) console.log(`wrote ${path} (${LINE.length} characters)`);
-  console.log(LINE);
 }
-
-main();
+console.log(RECIPE);
+console.log(`entry.txt holds the recipe (${RECIPE.length}/${LIMIT} chars)`);

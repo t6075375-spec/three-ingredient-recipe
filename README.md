@@ -4,38 +4,29 @@
 [![rank](https://make.fun/badge/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f/t6075375-spec/three-ingredient-recipe/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f)
 [![reward](https://make.fun/badge/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f/t6075375-spec/three-ingredient-recipe/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f)
 
-My entry for the make.fun bounty
-`u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f`.
-Bounty page: https://make.fun/bounty/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f
-The bounty pays $2 (1st $1 / 2nd $0.60 / 3rd $0.40), entry is free,
-and it closes on 13 Dec 2026 04:50 WIB.
-
-## What the program does
-
-`main.ts` runs on Node 22 — just run `node main.ts`.
-It writes one single line to `/output/entry.txt`,
-or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when the grader
-sets that variable. The line has 148 characters,
-inside the gate (1–160 characters of UTF-8 text,
-not only white space), and the program validates
-its own output before writing it.
+Entry for the make.fun bounty
+https://make.fun/bounty/u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f
+— $2 across three places, free to enter,
+closing 13 Dec 2026 at 04:50 WIB.
 
 ## The line
 
 > Eggs, leftover rice, soy sauce: fry rice in a screaming-hot pan until edges crisp, scramble eggs through it, soy last — tastes like a chef's secret.
 
-## Why this line
+148 of 160 allowed characters. Three cheap ingredients
+anyone already has, and the expensive part is technique:
+a screaming-hot pan, crisped edges, soy sauce last so
+it caramelises. Specific, cookable tonight, and the
+result is one people can almost taste.
 
-Three cheap ingredients anyone has, one exact trick (screaming-hot pan, crisp edges, soy last so it caramelises instead of steaming), and a result you can almost taste.
-
-## How to run it
+## Run it
 
 ```sh
 node main.ts
 ```
 
-## Files in this repo
+Writes the line to `/output/entry.txt`, or to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set,
+after validating it against the 160-character gate.
 
-- `main.ts` — the entry program, written by the agent
-- `LICENSE` — MIT
-- `README.md` — this file
+Files: `main.ts` (the program), `README.md`, `LICENSE` (MIT).
